@@ -1,0 +1,89 @@
+/* ================================================================
+   FORM PAGE — AddData & EditData
+   Nyambung dengan tema SweetBites
+   ================================================================ */
+
+.form-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px 80px;
+  background: linear-gradient(175deg, #fdf4ff 0%, #f0e8ff 45%, #fff5fa 100%);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.form-page h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  font-style: italic;
+  background: linear-gradient(135deg, #c2507a 0%, #9b5dd4 55%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.form-page input,
+.form-page select {
+  width: 100%;
+  max-width: 440px;
+  padding: 14px 20px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(150,90,215,.18);
+  background: rgba(255,255,255,.85);
+  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #2a1058;
+  outline: none;
+  box-sizing: border-box;
+  transition: all .28s ease;
+  display: block;
+  box-shadow: 0 2px 12px rgba(190,120,240,.06);
+}
+
+.form-page input::placeholder { color: rgba(155,100,200,.5); }
+
+.form-page input:focus,
+.form-page select:focus {
+  border-color: rgba(130,70,215,.55);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(150,90,230,.1), 0 4px 18px rgba(170,90,230,.1);
+  transform: translateY(-1px);
+}
+
+.form-page button {
+  width: 100%;
+  max-width: 440px;
+  padding: 15px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e0789a 0%, #c47dda 38%, #9b5dd4 68%, #6d28d9 100%);
+  color: rgba(255,255,255,.97);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(140,55,200,.35);
+  transition: all .3s ease;
+  display: block;
+}
+
+.form-page button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(109,40,217,.42);
+}
+
+@media (max-width: 480px) {
+  .form-page { padding: 40px 16px 60px; }
+  .form-page input,
+  .form-page select,
+  .form-page button { max-width: 100%; }
+}

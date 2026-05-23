@@ -1,0 +1,411 @@
+/* ================================================================
+   LOGIN PAGE — SweetBites · Luxury Bakery Cafe
+   ================================================================ */
+
+/* ── Page wrapper — fixed full viewport ── */
+.login-page {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 580px;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  z-index: 100;
+  background: #2a1058;
+}
+
+/* ══════════════════════════════════════════════
+   LEFT PANEL
+══════════════════════════════════════════════ */
+.login-bg {
+  flex: 0 0 46%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  isolation: isolate;
+
+  /* Warna sama dengan background gambar kue supaya nyambung */
+  background: #7c3aed;
+}
+
+/* Overlay gradient DI ATAS gambar — fade dari warna panel ke transparan */
+.login-bg::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 38%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #7c3aed 0%,
+    #7c3aed 20%,
+    rgba(124,58,237,.75) 50%,
+    rgba(124,58,237,.2)  80%,
+    transparent 100%
+  );
+}
+
+/* Gambar kue — full panel, tidak ada mask */
+.login-bakery-img {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Soft right-edge glow divider */
+.login-bg::after {
+  content: '';
+  position: absolute;
+  right: -50px; top: -5%; bottom: -5%;
+  width: 120px;
+  background: linear-gradient(90deg,
+    rgba(100,40,190,.28) 0%,
+    rgba(155,90,220,.14) 40%,
+    transparent 100%
+  );
+  filter: blur(22px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── Brand name — top center ── */
+.login-brand {
+  position: absolute;
+  top: 12%;
+  left: 0; right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.login-brand-name {
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255,255,255,.96);
+  text-shadow:
+    0 2px 20px rgba(0,0,0,.28),
+    0 0 50px rgba(255,210,235,.35);
+  letter-spacing: -0.3px;
+}
+
+.login-brand-icon {
+  font-size: 1rem;
+  color: rgba(255,255,255,.72);
+  animation: twinkle 2.5s ease-in-out infinite;
+  text-shadow: 0 0 10px rgba(255,220,245,.9);
+}
+
+/* ── Hide circular hero & floating imgs (bakery-panel handles visuals) ── */
+.login-hero-wrap,
+.login-float-img {
+  display: none;
+}
+
+/* ── Tagline — bottom center ── */
+.login-tagline {
+  position: absolute;
+  bottom: 5%;
+  left: 0; right: 0;
+  z-index: 6;
+  text-align: center;
+  padding: 0 12%;
+  box-sizing: border-box;
+}
+.login-tagline p {
+  font-family: var(--font-script, 'Caveat', cursive);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: rgba(255,255,255,.92);
+  text-shadow:
+    0 1px 6px rgba(0,0,0,.6),
+    0 0 24px rgba(80,20,120,.7);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Sparkle decorations ── */
+.lspark {
+  position: absolute;
+  color: rgba(255,255,255,.55);
+  pointer-events: none;
+  z-index: 6;
+  animation: twinkle 3s ease-in-out infinite;
+}
+.lspark-1 { top: 14%; right: 10%; font-size: 1.1rem;  animation-delay: 0s; }
+.lspark-2 { top: 46%; left: 6%;   font-size: .75rem;  animation-delay: -1s; }
+.lspark-3 { bottom: 22%; right: 8%; font-size: .95rem; animation-delay: -2s; }
+.lspark-4 { bottom: 40%; left: 18%; font-size: .6rem;  animation-delay: -1.5s; }
+
+/* ══════════════════════════════════════════════
+   RIGHT PANEL — nyambung dengan kiri, satu tone
+══════════════════════════════════════════════ */
+.login-box {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 44px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(ellipse 100% 80% at 0%   40%, rgba(160,111,255,.18)  0%, transparent 50%),
+    radial-gradient(ellipse 80%  60% at 0%   90%, rgba(170,143,215,.12) 0%, transparent 50%),
+    radial-gradient(ellipse 70%  50% at 100% 10%, rgba(217,204,255,.1)  0%, transparent 55%),
+    radial-gradient(ellipse 60%  70% at 90%  80%, rgba(160,111,255,.1)  0%, transparent 50%),
+    radial-gradient(ellipse 50%  40% at 50%  50%, rgba(217,204,255,.08) 0%, transparent 60%),
+    linear-gradient(155deg,
+      #f5f0ff 0%,
+      #f0ebff 25%,
+      #f8f5ff 55%,
+      #fdfaff 80%,
+      #faf8ff 100%
+    );
+}
+
+/* Grain texture */
+.login-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  z-index: 0; pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  mix-blend-mode: overlay;
+}
+
+/* Left-edge glow — transisi halus dari panel kiri */
+.login-box::after {
+  content: '';
+  position: absolute;
+  left: -40px; top: 0; bottom: 0;
+  width: 200px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(120,50,210,.22) 0%,
+    rgba(160,90,240,.12) 30%,
+    rgba(200,140,255,.06) 60%,
+    transparent 100%
+  );
+  filter: blur(20px);
+}
+
+/* All form children above backgrounds */
+.login-box > * {
+  position: relative; z-index: 3;
+  width: 100%; max-width: 360px;
+}
+
+/* Glass form card — memberi depth dan nyambung */
+.login-form-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255,255,255,0.58);
+  backdrop-filter: blur(24px) saturate(150%);
+  border-radius: 28px;
+  border: 1px solid rgba(255,255,255,0.88);
+  box-shadow:
+    0 8px 40px rgba(120,50,200,0.1),
+    0 2px 0 rgba(255,255,255,0.95) inset,
+    0 0 0 1px rgba(200,150,255,0.08);
+  padding: 36px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Semua children di dalam card */
+.login-form-card > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Login icon */
+.login-form-card .login-icon,
+.login-icon {
+  font-size: 3.4rem;
+  text-align: center;
+  margin-bottom: 2px;
+  filter:
+    drop-shadow(0 5px 14px rgba(180,80,160,.44))
+    drop-shadow(0 0 28px rgba(220,140,200,.3));
+  animation: float 5s ease-in-out infinite;
+  display: block; line-height: 1;
+}
+
+/* Title */
+.login-form-card h2,
+.login-box h2 {
+  text-align: center;
+  margin: 0 0 4px;
+  font-family: var(--font-display, 'Fraunces', serif);
+  font-size: 2rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #7c3aed 0%, #a06fff 55%, #aa8fd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-form-card h2::after,
+.login-box h2::after {
+  content: '';
+  display: block;
+  width: 48px; height: 2.5px;
+  margin: 9px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #a06fff, #aa8fd7, #7c3aed);
+  background-size: 200% auto;
+  animation: berryPan 4s linear infinite;
+}
+
+/* Subtitle */
+.login-sub {
+  text-align: center;
+  color: rgba(100,55,145,.7);
+  font-size: 13.5px;
+  font-weight: 450;
+  margin-bottom: 26px;
+  display: block;
+  letter-spacing: .01em;
+}
+
+/* Inputs */
+.login-form-card input,
+.login-box input {
+  width: 100%; max-width: 360px;
+  padding: 15px 22px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(150,90,215,.16);
+  background: rgba(255,255,255,.82);
+  font-size: 15px;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  color: #3a1a5a;
+  outline: none;
+  box-sizing: border-box;
+  transition: all .3s ease;
+  box-shadow:
+    inset 0 1px 4px rgba(140,70,200,.04),
+    0 2px 12px rgba(190,120,240,.06);
+  display: block;
+  backdrop-filter: blur(8px);
+}
+.login-form-card input::placeholder,
+.login-box input::placeholder { color: rgba(155,100,200,.5); font-weight: 450; }
+.login-form-card input:hover,
+.login-box input:hover {
+  border-color: rgba(160,90,220,.28);
+  background: rgba(255,255,255,.94);
+}
+.login-form-card input:focus,
+.login-box input:focus {
+  border-color: rgba(130,70,215,.55);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(150,90,230,.1), 0 4px 18px rgba(170,90,230,.1);
+  transform: translateY(-1px);
+}
+
+/* Button */
+.login-form-card button,
+.login-box button {
+  width: 100%; max-width: 360px;
+  padding: 15.5px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a06fff 0%, #8b5cf6 45%, #7c3aed 100%);
+  background-size: 200% auto;
+  color: rgba(255,255,255,.97);
+  font-size: 15.5px;
+  font-weight: 700;
+  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative; overflow: hidden;
+  box-shadow:
+    0 6px 24px rgba(160,111,255,.4),
+    0 2px 8px rgba(124,58,237,.2),
+    inset 0 1px 0 rgba(255,255,255,.22);
+  transition: all .38s cubic-bezier(.4,0,.2,1);
+  display: block; z-index: 3;
+  animation: shimmer 4s linear infinite;
+}
+.login-form-card button::before,
+.login-box button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.3), transparent);
+  transition: left .7s ease;
+}
+.login-form-card button:hover,
+.login-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 34px rgba(124,58,237,.44), inset 0 1px 0 rgba(255,255,255,.28);
+  background-position: right center;
+  letter-spacing: 1px;
+}
+.login-form-card button:hover::before,
+.login-box button:hover::before { left: 100%; }
+.login-form-card button:active,
+.login-box button:active { transform: translateY(0); }
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .login-page {
+    position: fixed;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .login-bg {
+    flex: 0 0 auto;
+    min-height: 300px;
+    height: 48vh;
+  }
+  .login-bg::before { height: 90%; }
+  .login-box {
+    flex: 1; padding: 36px 22px;
+    height: auto; min-height: 380px;
+  }
+  .login-box::after { display: none; }
+}
+
+@media (max-width: 480px) {
+  .login-bg { height: 42vh; min-height: 240px; }
+  .login-box { padding: 20px 14px; }
+  .login-form-card { padding: 28px 20px 24px; border-radius: 22px; }
+  .login-form-card h2,
+  .login-box h2 { font-size: 1.75rem; }
+  .login-box > * { max-width: 100%; }
+  .login-form-card input,
+  .login-form-card button,
+  .login-box input,
+  .login-box button { max-width: 100%; }
+}
